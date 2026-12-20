@@ -33,15 +33,15 @@ export async function seed() {
     const hubot = await upsertDemoUser('Hubot', 'hubot@example.com', robocats._id, 'strength');
 
     const monaRunAt = new Date('2026-01-10T12:00:00.000Z');
-    const hubotCycleAt = new Date('2026-01-11T12:00:00.000Z');
+    const hubotBikeAt = new Date('2026-01-11T12:00:00.000Z');
     await Activity.updateOne(
       { user: mona._id, team: octocats._id, type: 'run', occurredAt: monaRunAt },
       { $set: { user: mona._id, team: octocats._id, type: 'run', minutes: 40, points: 40, occurredAt: monaRunAt } },
       { upsert: true },
     );
     await Activity.updateOne(
-      { user: hubot._id, team: robocats._id, type: 'cycle', occurredAt: hubotCycleAt },
-      { $set: { user: hubot._id, team: robocats._id, type: 'cycle', minutes: 25, points: 25, occurredAt: hubotCycleAt } },
+      { user: hubot._id, team: robocats._id, type: 'bike', occurredAt: hubotBikeAt },
+      { $set: { user: hubot._id, team: robocats._id, type: 'bike', minutes: 25, points: 25, occurredAt: hubotBikeAt } },
       { upsert: true },
     );
     await Workout.updateOne(
